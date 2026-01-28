@@ -1,0 +1,129 @@
+/* ShadeMixer.css */
+.mixer-container {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.level-splash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(227, 157, 157, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    animation: fadeOutSplash 1.5s forwards;
+    color: white;
+}
+
+.level-indicator {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-weight: 600;
+    color: var(--text-soft);
+    background: rgba(255, 255, 255, 0.5);
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+@keyframes fadeOutSplash {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.2);
+        visibility: hidden;
+    }
+}
+
+.target-shade {
+    text-align: center;
+}
+
+.shade-preview {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin: 0 auto 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mixing-bowl {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Blobby shape handled by animation? */
+    background: #fff;
+    position: relative;
+    /* Gooey effect container could go here with SVG filters, but simple CSS transition requested */
+    transition: background-color 0.8s var(--ease-fluid), transform 0.5s var(--ease-spring);
+    box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.1), 0 20px 40px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mixing-bowl.pulse {
+    animation: mixPulse 0.5s var(--ease-spring);
+}
+
+@keyframes mixPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05) rotate(5deg);
+        border-radius: 45% 55% 40% 60%;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.ingredients-rack {
+    display: flex;
+    gap: 2rem;
+}
+
+.ingredient-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-spring);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.ingredient-btn:active {
+    transform: scale(0.9);
+}
+
+.mix-feedback {
+    height: 20px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
